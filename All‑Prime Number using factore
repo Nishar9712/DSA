@@ -1,0 +1,12 @@
+class Solution:
+    def isCompletePrime(self, num):
+        """
+        Determines whether the given number is a Complete Prime Number.
+        :param num: int - The integer to be checked (1 ≤ num ≤ 10⁹).
+        :return: bool - True if every prefix and suffix of num is prime, otherwise False.
+        """
+        for i in str(num):
+            if( i in ["1", "4", "6", "8", "9"]):
+                return False
+
+        return True
