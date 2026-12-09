@@ -1,0 +1,10 @@
+class Solution:
+    def canAliceWin(self, n: int) -> bool:
+        '''
+        n: the starting number on the chalkboard
+        Return true if Alice can guarantee a win, otherwise return false
+        '''
+        # Base case: if n is 1, current player loses
+        # Through game theory analysis, even numbers are winning positions
+        # and odd numbers are losing positions for the first player
+        return n % 2 == 0
