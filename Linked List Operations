@@ -1,0 +1,13 @@
+class Solution:
+    def insertIntoList(self, head, pos, val):
+        '''
+        head: list of integers representing the linked list
+        pos: integer position to insert the new value
+        val: value to be inserted
+        '''
+        if pos >= len(head):
+            head.append(val)
+        else:
+            head.insert(pos, val)
+        
+        return head
