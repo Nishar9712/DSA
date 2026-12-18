@@ -4,11 +4,24 @@ class Solution:
         nums: List[int] - an array of integers
         Return the maximum XOR of any pair in the array
         '''
-        result = 0
-
-        for i in range(len(nums)):
-            for j in range(i+1, len(nums)):
-                if (nums[i] ^ nums[j] > result):
-                    result = nums[i] ^ nums[j]
-
-        return result
+        max_xor = 0
+        mask = 0
+        
+        for i in range(20, -1, -1):
+            mask |= (1 << i)
+            
+            prefixes = set()
+            for num in nums:
+                prefixes.add(num & mask)
+            candidate = max_xor | (1 << i)
+            
+            found = False
+            for p in prefixes:
+                if (p ^ candidate) in prefixes:
+                    found = True
+                    break
+            
+            if found:
+                max_xor = candidate
+                
+        return max_xor
