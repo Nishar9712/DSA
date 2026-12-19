@@ -1,22 +1,10 @@
 class Solution:
-    def areOccurrencesUnique(self, arr):
-        '''
-        arr: List[int] - an array of integers
-        Returns boolean indicating if the occurrences of each number in the array are unique
-        '''
-        heap  = {}
-
-        for i in range(len(arr)):
-            if arr[i] in heap:
-                heap[arr[i]] += 1
+    def uniqueOccurrences(self, arr: list[int]) -> bool:
+       
+        count_map = {}
+        for num in arr:
+            count_map[num] = count_map.get(num, 0) + 1
             
-            else:
-                heap[arr[i]] = 1
-
-        sorted_scores = list(sorted(heap.values(), reverse=True))
-
-        for i in range(0, len(sorted_scores)-1):
-            if sorted_scores[i] == sorted_scores[i+1]:
-                return False
-            
-        return True
+        frequencies = list(count_map.values())
+        
+        return len(frequencies) == len(set(frequencies))
