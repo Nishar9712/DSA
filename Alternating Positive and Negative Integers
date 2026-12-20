@@ -1,0 +1,19 @@
+class Solution:
+    def alternatingPositiveAndNegative(self, nums):
+        '''
+        nums: List[int] - array of integers
+        Returns: List[int] - array of integers with alternating signs
+        '''
+        pos = [i for i in nums if i > 0]
+        neg =[i for i in nums if i < 0]
+
+
+        for i in range(len(nums)):
+            if i % 2 == 0:
+                nums[i] = pos[0]
+                del pos[0]
+            else:
+                nums[i] = neg[0]
+                del neg[0]
+        
+        return nums
