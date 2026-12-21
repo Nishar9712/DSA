@@ -4,19 +4,17 @@ class Solution:
         nums: List[int] - array of integers
         '''
 
-        for i in range(len(nums)):
-            left = 0
-            right = 0
+        total = sum(nums)
 
-            # for left
-            for j in range(i):
-                left += nums[j]
-                
-            # for right
-            for j in range(i+1, len(nums)):
-                right += nums[j]
-
-            if left == right:
-                return i
-
+        left_sum = 0
+        for j in range(len(nums)):
+            
+            right_sum = total - left_sum - nums[j]
+            
+            if right_sum == left_sum:
+                return j
+            
+            left_sum += nums[j]      
+            
         return -1
+        
