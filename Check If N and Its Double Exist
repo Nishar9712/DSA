@@ -1,0 +1,15 @@
+class Solution:
+    def hasDoublePair(self, arr):
+        '''
+        arr: list of integers
+        Return true if there exist two indices i and j such that arr[i] == 2 * arr[j]
+        '''
+        seen = set()
+        
+        for n in arr:
+            if (2 * n) in seen or (n % 2 == 0 and (n // 2) in seen):
+                return True
+            
+            seen.add(n)
+            
+        return False
