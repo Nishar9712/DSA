@@ -3,10 +3,11 @@ class Solution:
         '''
         nums: List[int] - An array of integers to be checked for monotonic property
         '''
-        for i in range(1, len(nums)-1):
-            if (nums[i-1] <= nums[i] <= nums[i+1]) or (nums[i-1] >= nums[i] >= nums[i+1]):
-                pass
-            else:
-                return False
-
-        return True
+        increasing = True
+        decreasing = True
+        for i in range(1, len(nums)):
+            if nums[i] > nums[i - 1]:
+                decreasing = False
+            if nums[i] < nums[i - 1]:
+                increasing = False
+        return increasing or decreasing
