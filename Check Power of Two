@@ -1,7 +1,10 @@
+import math
+
 class Solution:
-    def isPowerOfTwo(self, n: int) -> bool:
-        if n <= 0:
-            return False
-        while n % 2 == 0:
-            n //= 2
-        return n == 1
+    def isPowerOfTwo(self, n):
+        '''
+        n : int : integer to check if it is a power of two
+        returns : bool : true if n is a power of two, otherwise false
+        '''
+
+        return n > 0 and (n & (n-1) == 0)
