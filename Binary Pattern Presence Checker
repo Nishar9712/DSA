@@ -1,0 +1,28 @@
+class Solution:
+    def hasAllCodes(self, s: str, k: int) -> bool:
+        '''
+        s: the binary string
+        k: the length of the binary codes
+        '''
+        hashmap = {}
+
+        for i in range(1, k + 1):
+            binary_list = []
+
+
+            for num in range(2**i):
+
+                binary = f"{num:0{i}b}"
+
+                binary_list.append(binary)
+
+            hashmap[i] = binary_list
+
+        result = hashmap[k]
+
+        result = hashmap[k]
+        for i, _ in enumerate(s):
+            if (i < len(result)) and (result[i] not in s):
+                return False
+        
+        return True
